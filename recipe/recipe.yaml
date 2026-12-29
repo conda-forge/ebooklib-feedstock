@@ -1,0 +1,47 @@
+context:
+  version: "0.21"
+
+package:
+  name: ebooklib
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/E/EbookLib/ebooklib-${{ version }}.tar.gz
+  sha256: fa815d544f722321c9fd31d8957473b2617027d3091431aa690d6dd93f785222
+
+build:
+  number: 0
+  noarch: python
+  script: python -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=68
+  run:
+    - python >=${{ python_min }}
+    - lxml
+
+tests:
+  - python:
+      imports:
+        - ebooklib
+        - ebooklib.plugins
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/aerkalov/ebooklib
+  license: AGPL-3.0-or-later
+  license_file: LICENSE.txt
+  summary: Ebook library which can handle EPUB2/EPUB3 and Kindle format
+  documentation: https://github.com/aerkalov/ebooklib/wiki
+  repository: https://github.com/aerkalov/ebooklib
+
+extra:
+  recipe-maintainers:
+    - pmlandwehr
+    - soapy1
