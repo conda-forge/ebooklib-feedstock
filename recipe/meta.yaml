@@ -18,11 +18,11 @@ requirements:
   host:
     - python
     - pip
+    - setuptools >=68
 
   run:
     - python
     - lxml
-    - six
 
 test:
   imports:
