@@ -192,4 +192,5 @@ Feedstock Maintainers
 =====================
 
 * [@pmlandwehr](https://github.com/pmlandwehr/)
+* [@soapy1](https://github.com/soapy1/)
 
